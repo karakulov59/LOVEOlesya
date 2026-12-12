@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Олеся, у меня есть предложение... 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #1a0a2e, #2d1b4e, #1a0a2e);
+        }
+
+        /* Falling hearts animation */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            top: -10%;
+            font-size: 20px;
+            animation: fall linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 30px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page.active {
+            display: flex;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Cards */
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 182, 193, 0.3);
+            border-radius: 30px;
+            padding: 50px 40px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(255, 105, 135, 0.15),
+                        inset 0 0 60px rgba(255, 182, 193, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 182, 193, 0.1) 0%, transparent 70%);
+            animation: shimmer 4s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(180deg); }
+        }
+
+        .card-emoji {
+            font-size: 60px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .card-emoji.pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .card-title {
+            color: #ffb6c1;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            text-shadow: 0 0 20px rgba(255, 182, 193, 0.5);
+            position: relative;
+        }
+
+        .card-text {
+            color: #e8c4d0;
+            font-size: 1.15em;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .card-text .highlight {
+            color: #ff6b9d;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .card-from {
+            color: #d8b4fe;
+            font-size: 1.1em;
+            font-style: italic;
+            margin-bottom: 10px;
+            position: relative;
+            opacity: 0.9;
+            animation: fadeSlideDown 1.5s ease-out;
+        }
+
+        @keyframes fadeSlideDown {
+            from { opacity: 0; transform: translateY(-15px); }
+            to { opacity: 0.9; transform: translateY(0); }
+        }
+
+        .card-signature {
+            color: #e8c4d0;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            position: relative;
+            font-style: italic;
+        }
+
+        .card-footer-note {
+            background: rgba(168, 85, 247, 0.08);
+            border: 1px dashed rgba(168, 85, 247, 0.3);
+            border-radius: 12px;
+            padding: 12px 18px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            text-align: left;
+            position: relative;
+        }
+
+        .card-footer-note .footer-icon {
+            font-size: 1.4em;
+            flex-shrink: 0;
+        }
+
+        .card-footer-note span:last-child {
+            color: #d8b4fe;
+            font-size: 0.85em;
+            line-height: 1.5;
+            font-style: italic;
+        }
+
+        /* Buttons */
+        .btn {
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.2em;
+            font-family: 'Georgia', serif;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 1px;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+        }
+
+        .btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .btn-pink {
+            background: linear-gradient(135deg, #ff6b9d, #c44569);
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4);
+        }
+
+        .btn-pink:hover {
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.6);
+        }
+
+        .btn-purple {
+            background: linear-gradient(135deg, #a855f7, #7c3aed);
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.4);
+            padding: 18px 40px;
+            font-size: 1.1em;
+            width: 100%;
+            max-width: 320px;
+        }
+
+        .btn-purple:hover {
+            box-shadow: 0 15px 40px rgba(168, 85, 247, 0.6);
+        }
+
+        .btn-rose {
+            background: linear-gradient(135deg, #f472b6, #ec4899);
+            box-shadow: 0 10px 30px rgba(244, 114, 182, 0.4);
+            padding: 18px 40px;
+            font-size: 1.1em;
+            width: 100%;
+            max-width: 320px;
+        }
+
+        .btn-rose:hover {
+            box-shadow: 0 15px 40px rgba(244, 114, 182, 0.6);
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #10b981, #059669);
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.4);
+            padding: 18px 50px;
+            font-size: 1.2em;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            box-shadow: 0 15px 40px rgba(16, 185, 129, 0.6);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        /* Choice buttons container */
+        .buttons-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Place selection cards */
+        .place-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 10px;
+            position: relative;
+        }
+
+        .place-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 2px solid rgba(255, 182, 193, 0.15);
+            border-radius: 20px;
+            padding: 25px 15px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .place-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(255,255,255,0.05) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .place-card:hover::after {
+            opacity: 1;
+        }
+
+        .place-card:hover {
+            transform: translateY(-5px) scale(1.03);
+        }
+
+        .place-card .place-icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+            display: block;
+            transition: transform 0.3s;
+        }
+
+        .place-card:hover .place-icon {
+            transform: scale(1.2);
+        }
+
+        .place-card .place-name {
+            color: #e8c4d0;
+            font-size: 0.85em;
+            line-height: 1.4;
+            position: relative;
+        }
+
+        /* Individual place card themes */
+        .place-card.home {
+            border-color: rgba(251, 191, 36, 0.3);
+        }
+        .place-card.home:hover {
+            border-color: rgba(251, 191, 36, 0.7);
+            box-shadow: 0 10px 30px rgba(251, 191, 36, 0.2), 0 0 40px rgba(251, 191, 36, 0.1);
+            background: rgba(251, 191, 36, 0.08);
+        }
+
+        .place-card.spa {
+            border-color: rgba(168, 85, 247, 0.3);
+        }
+        .place-card.spa:hover {
+            border-color: rgba(168, 85, 247, 0.7);
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.2), 0 0 40px rgba(168, 85, 247, 0.1);
+            background: rgba(168, 85, 247, 0.08);
+        }
+
+        .place-card.horse {
+            border-color: rgba(52, 211, 153, 0.3);
+        }
+        .place-card.horse:hover {
+            border-color: rgba(52, 211, 153, 0.7);
+            box-shadow: 0 10px 30px rgba(52, 211, 153, 0.2), 0 0 40px rgba(52, 211, 153, 0.1);
+            background: rgba(52, 211, 153, 0.08);
+        }
+
+        .place-card.pottery {
+            border-color: rgba(251, 113, 133, 0.3);
+        }
+        .place-card.pottery:hover {
+            border-color: rgba(251, 113, 133, 0.7);
+            box-shadow: 0 10px 30px rgba(251, 113, 133, 0.2), 0 0 40px rgba(251, 113, 133, 0.1);
+            background: rgba(251, 113, 133, 0.08);
+        }
+
+        /* Form styles */
+        .form-section {
+            position: relative;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .form-label {
+            color: #ffb6c1;
+            font-size: 1.1em;
+            margin-bottom: 12px;
+            display: block;
+            text-align: center;
+        }
+
+        /* Selected place badge */
+        .selected-place-badge {
+            background: rgba(255, 107, 157, 0.15);
+            border: 1px solid rgba(255, 107, 157, 0.3);
+            border-radius: 12px;
+            padding: 10px 18px;
+            margin-bottom: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #ffb6c1;
+            font-size: 0.9em;
+            position: relative;
+        }
+
+        .selected-place-badge .badge-icon {
+            font-size: 1.3em;
+        }
+
+        /* Date picker */
+        .date-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(85px, 1fr));
+            gap: 10px;
+            margin-bottom: 5px;
+        }
+
+        .date-option {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 182, 193, 0.2);
+            border-radius: 15px;
+            padding: 12px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #e8c4d0;
+        }
+
+        .date-option:hover {
+            border-color: rgba(255, 107, 157, 0.5);
+            background: rgba(255, 107, 157, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .date-option.selected {
+            border-color: #ff6b9d;
+            background: rgba(255, 107, 157, 0.2);
+            box-shadow: 0 0 20px rgba(255, 107, 157, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .date-option .day-number {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #ff6b9d;
+            display: block;
+        }
+
+        .date-option .day-name {
+            font-size: 0.7em;
+            opacity: 0.7;
+            margin-top: 3px;
+            display: block;
+        }
+
+        .date-option .month {
+            font-size: 0.65em;
+            opacity: 0.6;
+            display: block;
+        }
+
+        /* Time picker */
+        .time-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(75px, 1fr));
+            gap: 10px;
+        }
+
+        .time-option {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(168, 85, 247, 0.2);
+            border-radius: 12px;
+            padding: 12px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #e8c4d0;
+            font-size: 1em;
+        }
+
+        .time-option:hover {
+            border-color: rgba(168, 85, 247, 0.5);
+            background: rgba(168, 85, 247, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .time-option.selected {
+            border-color: #a855f7;
+            background: rgba(168, 85, 247, 0.2);
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
+            transform: translateY(-2px);
+            color: #d8b4fe;
+        }
+
+        /* Wishes textarea */
+        .wishes-textarea {
+            width: 100%;
+            min-height: 100px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 182, 193, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            color: #e8c4d0;
+            font-family: 'Georgia', serif;
+            font-size: 1em;
+            resize: vertical;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .wishes-textarea::placeholder {
+            color: rgba(232, 196, 208, 0.4);
+        }
+
+        .wishes-textarea:focus {
+            border-color: rgba(255, 107, 157, 0.5);
+            box-shadow: 0 0 20px rgba(255, 107, 157, 0.15);
+        }
+
+        /* Response page */
+        .response-emoji {
+            font-size: 70px;
+            margin-bottom: 20px;
+            animation: bounce 1s ease-in-out infinite;
+            position: relative;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .response-text {
+            color: #e8c4d0;
+            font-size: 1.2em;
+            line-height: 1.8;
+            position: relative;
+        }
+
+        .response-text .highlight {
+            color: #ff6b9d;
+            font-weight: bold;
+        }
+
+        /* Loading spinner */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s ease-in-out infinite;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Success animation */
+        .success-checkmark {
+            font-size: 80px;
+            animation: successPop 0.5s ease-out;
+        }
+
+        @keyframes successPop {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Stars background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Confetti */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            top: -10px;
+            animation: confettiFall 3s ease-out forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-10px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Snowflakes for winter theme */
+        .snowflake {
+            position: absolute;
+            top: -10%;
+            color: white;
+            font-size: 14px;
+            opacity: 0.5;
+            animation: snowfall linear infinite;
+        }
+
+        @keyframes snowfall {
+            0% {
+                transform: translateY(-10vh) translateX(0) rotate(0deg);
+                opacity: 0.5;
+            }
+            50% {
+                transform: translateY(50vh) translateX(30px) rotate(180deg);
+            }
+            100% {
+                transform: translateY(110vh) translateX(-20px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .card {
+                padding: 35px 20px;
+            }
+            .card-title {
+                font-size: 1.4em;
+            }
+            .card-text {
+                font-size: 1em;
+            }
+            .btn {
+                padding: 15px 30px;
+                font-size: 1em;
+            }
+            .place-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            .place-card {
+                padding: 20px 15px;
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                text-align: left;
+            }
+            .place-card .place-icon {
+                font-size: 35px;
+                margin-bottom: 0;
+            }
+            .date-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 8px;
+            }
+            .date-option {
+                padding: 10px 5px;
+            }
+            .date-option .day-number {
+                font-size: 1.2em;
+            }
+            .time-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Stars background -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Falling hearts -->
+    <div class="hearts-container" id="hearts"></div>
+
+    <!-- Page 1: Invitation -->
+    <div class="page active" id="page1">
+        <div class="card">
+            <div class="card-emoji pulse">💌</div>
+            <p class="card-from">Олеся, это тебе ↓</p>
+            <h1 class="card-title">Приглашение на свидание</h1>
+            <p class="card-text">
+                Есть кое-что особенное, что я хочу тебе предложить...<br><br>
+                <span class="highlight">Я приглашаю тебя на свидание!</span><br><br>
+                Хочу провести это время вместе с тобой ✨
+            </p>
+            <p class="card-signature">
+                С любовью, <span class="highlight">твой Санёк</span> 💕
+            </p>
+            <div class="card-footer-note">
+                <span class="footer-icon">💻</span>
+                <span>P.S. Я же программист — умею делать такие прикольные штуки. Это только для тебя 😏</span>
+            </div>
+            <button class="btn btn-pink" onclick="goToPage2()">СОГЛАСНА 💕</button>
+        </div>
+    </div>
+
+    <!-- Page 2: Choice -->
+    <div class="page" id="page2">
+        <div class="card">
+            <div class="card-emoji">🌟</div>
+            <h2 class="card-title">Ты хочешь свидание-сюрприз или выбрать место, которое нравится тебе больше всего?</h2>
+            <p class="card-text" style="font-size: 0.95em; opacity: 0.8;">Выбирай, что тебе больше по душе 😊</p>
+            <div class="buttons-container">
+                <button class="btn btn-purple" onclick="goToFormPage('surprise')">🎁 Хочу сюрприз!</button>
+                <button class="btn btn-rose" onclick="goToPlacePage()">📍 Давай выберем место!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 3: Place Selection -->
+    <div class="page" id="page3">
+        <div class="card">
+            <div class="card-emoji">✨</div>
+            <h2 class="card-title">Олеся, что тебе больше по душе?</h2>
+            <p class="card-text" style="font-size: 0.95em;">Выбери то, что хочется именно тебе 💫</p>
+            <div class="place-grid">
+                <div class="place-card home" onclick="selectPlace('home')">
+                    <span class="place-icon">🎄</span>
+                    <span class="place-name">Домашняя уютная посиделочка с наряжением ёлки</span>
+                </div>
+                <div class="place-card spa" onclick="selectPlace('spa')">
+                    <span class="place-icon">🧖‍♀️</span>
+                    <span class="place-name">Совместное посещение SPA</span>
+                </div>
+                <div class="place-card horse" onclick="selectPlace('horse')">
+                    <span class="place-icon">🐴</span>
+                    <span class="place-name">Конная прогулка</span>
+                </div>
+                <div class="place-card pottery" onclick="selectPlace('pottery')">
+                    <span class="place-icon">🏺</span>
+                    <span class="place-name">Лепка зимних глиняных тарелочек</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 4: Date & Time Form -->
+    <div class="page" id="page4">
+        <div class="card" style="max-width: 600px;">
+            <div class="card-emoji" id="formEmoji">🎁</div>
+            <h2 class="card-title">Выбери дату и время</h2>
+            
+            <!-- Selected place badge -->
+            <div class="selected-place-badge" id="placeBadge" style="display: none;">
+                <span class="badge-icon" id="badgeIcon"></span>
+                <span id="badgeText"></span>
+            </div>
+
+            <p class="card-text" style="font-size: 0.95em;" id="formSubtitle">Когда тебе будет удобно встретиться? 🥰</p>
+
+            <form id="dateForm" onsubmit="submitForm(event)">
+                <!-- Date selection -->
+                <div class="form-section">
+                    <label class="form-label">📅 Выбери дату:</label>
+                    <div class="date-grid" id="dateGrid">
+                        <div class="date-option" data-date="14.12" onclick="selectDate(this)">
+                            <span class="day-number">14</span>
+                            <span class="month">декабря</span>
+                            <span class="day-name">пн</span>
+                        </div>
+                        <div class="date-option" data-date="15.12" onclick="selectDate(this)">
+                            <span class="day-number">15</span>
+                            <span class="month">декабря</span>
+                            <span class="day-name">вт</span>
+                        </div>
+                        <div class="date-option" data-date="16.12" onclick="selectDate(this)">
+                            <span class="day-number">16</span>
+                            <span class="month">декабря</span>
+                            <span class="day-name">ср</span>
+                        </div>
+                        <div class="date-option" data-date="17.12" onclick="selectDate(this)">
+                            <span class="day-number">17</span>
+                            <span class="month">декабря</span>
+                            <span class="day-name">чт</span>
+                        </div>
+                        <div class="date-option" data-date="18.12" onclick="selectDate(this)">
+                            <span class="day-number">18</span>
+                            <span class="month">декабря</span>
+                            <span class="day-name">пт</span>
+                        </div>
+                        <div class="date-option" data-date="19.12" onclick="selectDate(this)">
+                            <span class="day-number">19</span>
+                            <span class="month">декабря</span>
+                            <span class="day-name">сб</span>
+                        </div>
+                        <div class="date-option" data-date="20.12" onclick="selectDate(this)">
+                            <span class="day-number">20</span>
+                            <span class="month">декабря</span>
+                            <span class="day-name">вс</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Time selection -->
+                <div class="form-section">
+                    <label class="form-label">🕐 Выбери время:</label>
+                    <div class="time-grid" id="timeGrid">
+                        <div class="time-option" data-time="10:00" onclick="selectTime(this)">10:00</div>
+                        <div class="time-option" data-time="11:00" onclick="selectTime(this)">11:00</div>
+                        <div class="time-option" data-time="12:00" onclick="selectTime(this)">12:00</div>
+                        <div class="time-option" data-time="13:00" onclick="selectTime(this)">13:00</div>
+                        <div class="time-option" data-time="14:00" onclick="selectTime(this)">14:00</div>
+                        <div class="time-option" data-time="15:00" onclick="selectTime(this)">15:00</div>
+                        <div class="time-option" data-time="16:00" onclick="selectTime(this)">16:00</div>
+                        <div class="time-option" data-time="17:00" onclick="selectTime(this)">17:00</div>
+                        <div class="time-option" data-time="18:00" onclick="selectTime(this)">18:00</div>
+                        <div class="time-option" data-time="19:00" onclick="selectTime(this)">19:00</div>
+                        <div class="time-option" data-time="20:00" onclick="selectTime(this)">20:00</div>
+                        <div class="time-option" data-time="21:00" onclick="selectTime(this)">21:00</div>
+                    </div>
+                </div>
+
+                <!-- Wishes -->
+                <div class="form-section">
+                    <label class="form-label">💭 Ваши пожелания (необязательно):</label>
+                    <textarea class="wishes-textarea" id="wishes" placeholder="Можешь написать что-нибудь... что хотела бы, какие пожелания есть 💕"></textarea>
+                </div>
+
+                <!-- Submit button -->
+                <button type="submit" class="btn btn-submit" id="submitBtn">
+                    ✨ Отправить согласие ✨
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Page 5a: Success - Surprise -->
+    <div class="page" id="page5a">
+        <div class="card">
+            <div class="success-checkmark">🎉</div>
+            <h2 class="card-title">Олеся, ура!</h2>
+            <p class="card-text">
+                Твой выбор получен, и Санёк уже готовится!<br><br>
+                <span class="highlight" id="confirmedDate"></span><br><br>
+                Жди <span class="highlight">сюрприз</span>! Обещаю, тебе понравится! 💫<br><br>
+                Скоро всё узнаешь... 🤫✨<br><br>
+                <em style="opacity: 0.7; font-size: 0.85em;">Твой программист не подведёт 💻💕</em>
+            </p>
+        </div>
+    </div>
+
+    <!-- Page 5b: Success - Place chosen -->
+    <div class="page" id="page5b">
+        <div class="card">
+            <div class="success-checkmark">🎉</div>
+            <h2 class="card-title">Олеся, принято!</h2>
+            <p class="card-text">
+                Отличный выбор, Санёк уже в восторге!<br><br>
+                <span class="highlight" id="confirmedPlace"></span><br>
+                <span class="highlight" id="confirmedDatePlace"></span><br><br>
+                Будет волшебно! ✨💕<br><br>
+                <em style="opacity: 0.7; font-size: 0.85em;">Программист всё организовал на высшем уровне 💻😎</em>
+            </p>
+        </div>
+    </div>
+
+    <!-- Confetti container -->
+    <div class="confetti-container" id="confetti"></div>
+
+    <script>
+        // State
+        let selectedDate = null;
+        let selectedTime = null;
+        let selectedPlace = null;
+        let flowType = 'surprise'; // 'surprise' or 'place'
+
+        // Place data
+        const places = {
+            home: { icon: '🎄', name: 'Домашняя уютная посиделочка с наряжением ёлки' },
+            spa: { icon: '🧖‍♀️', name: 'Совместное посещение SPA' },
+            horse: { icon: '🐴', name: 'Конная прогулка' },
+            pottery: { icon: '🏺', name: 'Лепка зимних глиняных тарелочек' }
+        };
+
+        // Create stars
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 80; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                star.style.animationDuration = (2 + Math.random() * 3) + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Create falling hearts
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            const heartSymbols = ['💕', '💗', '💖', '✨', '💫', '🌸', '❄️'];
+            
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (5 + Math.random() * 10) + 's';
+                heart.style.animationDelay = Math.random() * 10 + 's';
+                heart.style.fontSize = (14 + Math.random() * 16) + 'px';
+                heartsContainer.appendChild(heart);
+            }
+        }
+
+        // Create confetti
+        function createConfetti() {
+            const container = document.getElementById('confetti');
+            const colors = ['#ff6b9d', '#a855f7', '#f472b6', '#10b981', '#fbbf24', '#ff6b6b'];
+            const emojis = ['💕', '✨', '🎉', '💫', '🌸', '💗', '🎄', '❄️'];
+            
+            for (let i = 0; i < 50; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                
+                if (Math.random() > 0.5) {
+                    piece.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    piece.style.fontSize = (15 + Math.random() * 15) + 'px';
+                } else {
+                    piece.style.width = '10px';
+                    piece.style.height = '10px';
+                    piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                }
+                
+                piece.style.left = Math.random() * 100 + '%';
+                piece.style.animationDelay = Math.random() * 2 + 's';
+                piece.style.animationDuration = (2 + Math.random() * 2) + 's';
+                container.appendChild(piece);
+            }
+
+            setTimeout(() => {
+                container.innerHTML = '';
+            }, 5000);
+        }
+
+        // Page navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            setTimeout(() => {
+                document.getElementById(pageId).classList.add('active');
+                window.scrollTo(0, 0);
+            }, 300);
+        }
+
+        function goToPage2() {
+            showPage('page2');
+        }
+
+        function goToFormPage(type) {
+            flowType = type;
+            // Reset form
+            selectedDate = null;
+            selectedTime = null;
+            document.querySelectorAll('.date-option').forEach(el => el.classList.remove('selected'));
+            document.querySelectorAll('.time-option').forEach(el => el.classList.remove('selected'));
+            document.getElementById('wishes').value = '';
+
+            // Update form header based on type
+            if (type === 'surprise') {
+                document.getElementById('formEmoji').textContent = '🎁';
+                document.getElementById('formSubtitle').textContent = 'Когда тебе будет удобно встретиться? 🥰';
+                document.getElementById('placeBadge').style.display = 'none';
+            }
+
+            showPage('page4');
+        }
+
+        function goToPlacePage() {
+            showPage('page3');
+        }
+
+        function selectPlace(placeKey) {
+            selectedPlace = placeKey;
+            flowType = 'place';
+
+            // Update form with place info
+            const place = places[placeKey];
+            document.getElementById('formEmoji').textContent = place.icon;
+            document.getElementById('formSubtitle').textContent = 'Когда тебе будет удобно? 🥰';
+            
+            // Show place badge
+            const badge = document.getElementById('placeBadge');
+            document.getElementById('badgeIcon').textContent = place.icon;
+            document.getElementById('badgeText').textContent = place.name;
+            badge.style.display = 'inline-flex';
+
+            // Reset selections
+            selectedDate = null;
+            selectedTime = null;
+            document.querySelectorAll('.date-option').forEach(el => el.classList.remove('selected'));
+            document.querySelectorAll('.time-option').forEach(el => el.classList.remove('selected'));
+            document.getElementById('wishes').value = '';
+
+            showPage('page4');
+        }
+
+        // Date & Time selection
+        function selectDate(element) {
+            document.querySelectorAll('.date-option').forEach(el => el.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedDate = element.getAttribute('data-date');
+        }
+
+        function selectTime(element) {
+            document.querySelectorAll('.time-option').forEach(el => el.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedTime = element.getAttribute('data-time');
+        }
+
+        // Form submission
+        async function submitForm(event) {
+            event.preventDefault();
+
+            if (!selectedDate) {
+                alert('Пожалуйста, выбери дату 📅');
+                return;
+            }
+
+            if (!selectedTime) {
+                alert('Пожалуйста, выбери время 🕐');
+                return;
+            }
+
+            const wishes = document.getElementById('wishes').value;
+            const submitBtn = document.getElementById('submitBtn');
+
+            // Show loading
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner"></span> Отправляю...';
+
+            // Format date nicely
+            const dateParts = selectedDate.split('.');
+            const day = dateParts[0];
+            const dayNames = {
+                '14': 'понедельник',
+                '15': 'вторник',
+                '16': 'среда',
+                '17': 'четверг',
+                '18': 'пятница',
+                '19': 'суббота',
+                '20': 'воскресенье'
+            };
+            const dayName = dayNames[day] || '';
+            const formattedDate = `${day} декабря (${dayName})`;
+
+            // Prepare form data
+            const formData = {
+                type: flowType === 'surprise' ? 'Свидание-сюрприз 🎁' : 'Выбрано место 📍',
+                place: selectedPlace ? `${places[selectedPlace].icon} ${places[selectedPlace].name}` : 'Сюрприз',
+                date: formattedDate,
+                time: selectedTime,
+                wishes: wishes || 'Нет пожеланий',
+                _subject: flowType === 'surprise' ? '💕 Согласие на свидание-сюрприз!' : '💕 Согласие на свидание!',
+                _template: 'box'
+            };
+
+            try {
+                // Send via formsubmit.co
+                const response = await fetch('https://formsubmit.co/ajax/karakulov59@yandex.ru', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                if (response.ok) {
+                    showSuccessPage(formattedDate);
+                } else {
+                    throw new Error('Network error');
+                }
+            } catch (error) {
+                // Fallback: open mailto
+                const mailSubject = encodeURIComponent(formData._subject);
+                const mailBody = encodeURIComponent(
+                    `Привет! Я согласна на свидание! 💕\n\n` +
+                    `📋 Тип: ${formData.type}\n` +
+                    (selectedPlace ? `📍 Место: ${places[selectedPlace].name}\n` : '') +
+                    `📅 Дата: ${formattedDate}\n` +
+                    `🕐 Время: ${selectedTime}\n` +
+                    `💭 Пожелания: ${wishes || 'Нет пожеланий'}`
+                );
+                window.location.href = `mailto:karakulov59@yandex.ru?subject=${mailSubject}&body=${mailBody}`;
+                
+                setTimeout(() => {
+                    showSuccessPage(formattedDate);
+                }, 1000);
+            }
+        }
+
+        function showSuccessPage(formattedDate) {
+            if (flowType === 'surprise') {
+                document.getElementById('confirmedDate').textContent = `📅 ${formattedDate} в ${selectedTime}`;
+                showPage('page5a');
+            } else {
+                const place = places[selectedPlace];
+                document.getElementById('confirmedPlace').textContent = `${place.icon} ${place.name}`;
+                document.getElementById('confirmedDatePlace').textContent = `📅 ${formattedDate} в ${selectedTime}`;
+                showPage('page5b');
+            }
+            createConfetti();
+            
+            // Reset submit button
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '✨ Отправить согласие ✨';
+        }
+
+        // Initialize
+        createStars();
+        createHearts();
+    </script>
+</body>
+</html>
